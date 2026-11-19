@@ -279,10 +279,6 @@
 
     # Desktop
     kitty
-    quickshell
-    hyprlock
-    hypridle
-    cliphist
     wl-clipboard
     brightnessctl
     wineWow64Packages.full

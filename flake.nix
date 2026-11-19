@@ -54,7 +54,7 @@
     blender-cuda.url = "github:adithyagenie/blender-cuda-nixos";
     minima = {
       url = "github:Poellebob/minima-shell/devel/master";
-      #inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nixos-wsl = {
