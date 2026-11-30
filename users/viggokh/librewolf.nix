@@ -15,6 +15,7 @@ let
     "jid1-MnnxcxisBPnSXQ@jetpack" = "privacy-badger17";
     "78272b6fa58f4a1abaac99321d503a20@proton.me" = "proton-pass";
     "{d7742d87-e61d-4b78-b8a1-b469842139fa}" = "vimium-ff";
+    "addon@darkreader.org" = "darkreader";
   };
 in
 {
@@ -30,6 +31,8 @@ in
         StartPage = "homepage-locked";
       };
       NewTabPage = false;
+      PasswordManagerEnabled = false;
+      OfferToSaveLogins = false;
       ExtensionSettings = lib.mapAttrs (_: slug: {
         install_url = "https://addons.mozilla.org/firefox/downloads/latest/${slug}/latest.xpi";
         installation_mode = "normal_installed";
@@ -44,6 +47,8 @@ in
     "${configDir}/librewolf.overrides.cfg".text = ''
       defaultPref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
       defaultPref("sidebar.verticalTabs", false);
+      defaultPref("identity.fxaccounts.enabled", true);
+      defaultPref("services.sync.engine.addons", true);
       defaultPref("privacy.userContext.enabled", true);
       defaultPref("privacy.userContext.ui.enabled", true);
       defaultPref("browser.tabs.insertAfterCurrent", false);

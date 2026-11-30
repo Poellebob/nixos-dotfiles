@@ -157,6 +157,5 @@
 
   services.xserver.layout = "dk";
 
-  environment.systemPackages = with pkgs; [
-  ];
+  environment.systemPackages = with pkgs; [ ];
 }

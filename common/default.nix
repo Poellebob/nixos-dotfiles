@@ -279,6 +279,8 @@
     brightnessctl
     wineWow64Packages.full
     bottles
+    kdePackages.krdc
+    kdePackages.krdp
 
     # Qt
     qt5.qtwayland
