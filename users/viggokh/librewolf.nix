@@ -6,8 +6,13 @@
 }:
 let
   configDir = "librewolf/librewolf";
-  chromeDir = "${configDir}/default/chrome";
+  profileRoot = "${config.xdg.configHome}/${configDir}";
   sideberyId = "{3c078156-979c-498b-8990-85f7987dd929}";
+  pinnedExtensions = [
+    "78272b6fa58f4a1abaac99321d503a20@proton.me"
+    sideberyId
+    "uBlock0@raymondhill.net"
+  ];
   extensions = {
     ${sideberyId} = "sidebery";
     "uBlock0@raymondhill.net" = "ublock-origin";
@@ -21,7 +26,7 @@ in
   programs.librewolf = {
     enable = true;
     package = pkgs.librewolf.override {
-      appDataDir = "${config.xdg.configHome}/${configDir}";
+      appDataDir = profileRoot;
     };
     policies = {
       Homepage = {
@@ -30,13 +35,20 @@ in
         StartPage = "homepage-locked";
       };
       NewTabPage = false;
-      DisplayBookmarksToolbar = "never";
       PasswordManagerEnabled = false;
       OfferToSaveLogins = false;
-      ExtensionSettings = lib.mapAttrs (_: slug: {
-        install_url = "https://addons.mozilla.org/firefox/downloads/latest/${slug}/latest.xpi";
-        installation_mode = "normal_installed";
-      }) extensions;
+      ExtensionSettings = lib.mapAttrs (
+        id: slug:
+        let
+          pinned = builtins.elem id pinnedExtensions;
+        in
+        {
+          install_url = "https://addons.mozilla.org/firefox/downloads/latest/${slug}/latest.xpi";
+          installation_mode = if pinned then "force_installed" else "normal_installed";
+          default_area = if pinned then "navbar" else "menupanel";
+        }
+      ) extensions;
+      # Let Sidebery persist its own layout: v5.7 waits for a local one even when managed.
       "3rdparty".Extensions.${sideberyId} = builtins.fromJSON (builtins.readFile ./sidebery.json);
     };
   };
@@ -45,9 +57,17 @@ in
   mozilla.librewolfNativeMessagingHosts = lib.mkForce [ ];
   xdg.configFile = {
     "${configDir}/librewolf.overrides.cfg".text = ''
-      defaultPref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
-      defaultPref("sidebar.position_start", false);
-      defaultPref("sidebar.verticalTabs", false);
+      lockPref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
+      // Read the desktop's appearance even when GTK uses a light theme.
+      defaultPref("widget.use-xdg-desktop-portal.settings", 1);
+      // RFP forces light mode on websites. Use FPP with only the color-scheme target excluded.
+      defaultPref("privacy.resistFingerprinting", false);
+      defaultPref("privacy.fingerprintingProtection", true);
+      defaultPref("privacy.fingerprintingProtection.overrides", "+AllTargets,-CSSPrefersColorScheme");
+      lockPref("sidebar.position_start", false);
+      lockPref("sidebar.revamp", false);
+      lockPref("sidebar.verticalTabs", false);
+      lockPref("browser.toolbars.bookmarks.visibility", "never");
       defaultPref("identity.fxaccounts.enabled", true);
       defaultPref("services.sync.engine.addons", true);
       defaultPref("privacy.userContext.enabled", true);
@@ -58,23 +78,63 @@ in
       defaultPref("browser.tabs.tabmanager.enabled", false);
     '';
 
-    "${chromeDir}/userChrome.css".text = ''
-      #TabsToolbar { visibility: collapse !important; }
+    "${configDir}/userChrome.css".text = ''
+      #TabsToolbar { display: none !important; }
       #sidebar-header { display: none !important; }
-    '';
-    "${chromeDir}/userContent.css".text = ''
-      @-moz-document url-prefix("moz-extension://") {
-        #nav_bar { display: none !important; }
+      #nav-bar #fxa-toolbar-menu-button { display: none !important; }
+
+      #sidebar-button,
+      #wrapper-sidebar-button,
+      #viewSidebarMenuMenu,
+      #sidebar-reverse-position,
+      #sidebar-context-menu-hide-sidebar,
+      #sidebar-context-menu-customize-sidebar,
+      #sidebar-context-menu-enable-vertical-tabs,
+      #sidebar-context-menu-unpin-extension,
+      #toolbar-context-customize-sidebar,
+      #toolbar-context-toggle-vertical-tabs,
+      #sidebarRevampSeparator {
+        display: none !important;
       }
 
-      @-moz-document url-prefix("moz-extension://") {
-        .NewTabBar {
-          position: sticky !important;
-          bottom: 0 !important;
-          z-index: 10 !important;
-          background: var(--bg, Canvas) !important;
-        }
+      /* Keep layout commands out of the menus without hiding extension actions. */
+      [command="cmd_CustomizeToolbars"],
+      [observes="cmd_CustomizeToolbars"],
+      #viewToolbarsMenu,
+      #viewToolbarsMenuSeparator,
+      #customizationMenuSeparator,
+      #toolbar-context-move-to-panel,
+      #toolbar-context-remove-from-toolbar,
+      #toolbar-context-pin-to-toolbar,
+      #toolbar-context-always-show-extensions-button,
+      #unified-extensions-context-menu-pin-to-toolbar,
+      #unified-extensions-context-menu-move-widget-up,
+      #unified-extensions-context-menu-move-widget-down,
+      #unified-extensions-context-menu .unified-extensions-context-menu-management-separator,
+      [data-l10n-id="bookmarks-tools-toolbar-visibility-panel"],
+      [data-l10n-id="bookmarks-tools-toolbar-visibility-menuitem"] {
+        display: none !important;
+      }
+    '';
+
+    "${configDir}/userContent.css".text = ''
+      @-moz-document url-prefix("about:preferences") {
+        setting-group[groupid="browserLayout"] { display: none !important; }
       }
     '';
   };
+
+  # LibreWolf generates profile directory names; do not replace any profile's own CSS.
+  home.activation.librewolfChrome = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    for prefs in ${lib.escapeShellArg profileRoot}/*/prefs.js; do
+      [ -f "$prefs" ] || continue
+      chrome="''${prefs%/prefs.js}/chrome"
+      for sheet in userChrome.css userContent.css; do
+        if [ ! -e "$chrome/$sheet" ] && [ ! -L "$chrome/$sheet" ]; then
+          run mkdir -p -- "$chrome"
+          run ln -s -- ${lib.escapeShellArg profileRoot}/"$sheet" "$chrome/$sheet"
+        fi
+      done
+    done
+  '';
 }
