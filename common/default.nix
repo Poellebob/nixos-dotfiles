@@ -76,8 +76,7 @@
         {
           matches = [
             {
-              "node.name" =
-                "alsa_output.usb-JBL_JBL_Quantum_360_Wireless-00.analog-stereo";
+              "node.name" = "alsa_output.usb-JBL_JBL_Quantum_360_Wireless-00.analog-stereo";
             }
           ];
           actions = {
@@ -295,6 +294,7 @@
     networkmanager
     cloudflared
     airtame
+    wireguard-tools
 
     # Bluetooth
     bluez

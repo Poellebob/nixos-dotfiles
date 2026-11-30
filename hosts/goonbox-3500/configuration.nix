@@ -22,6 +22,7 @@ in
 {
   imports = [
     ../../common
+    (import ../../common/homelab-wireguard.nix "10.77.0.11")
     ../../users/viggokh
     ./hardware-configuration.nix
     inputs.home-manager.nixosModules.home-manager
@@ -163,6 +164,14 @@ in
   programs.steam = {
     enable = true;
     extest.enable = true;
+    # TODO: remove once on nixos-26.11 (or when the "nixos/steam: use 64-bit extest" fix
+    # lands in nixos-26.05); our pinned 26.05 still preloads the 32-bit extest, which the
+    # 64-bit Steam client (steamrt64) rejects, breaking Steam Input's joystick mouse.
+    package = pkgs.steam.override (prev: {
+      extraEnv = (prev.extraEnv or { }) // {
+        LD_PRELOAD = "${pkgs.extest}/lib/libextest.so";
+      };
+    });
     extraPackages = with pkgs; [
       hidapi
     ];

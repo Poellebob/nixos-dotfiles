@@ -79,8 +79,6 @@
           oc = "opencode";
         };
 
-        nixpkgs.config.allowUnfree = true;
-
         xdg.mimeApps.defaultApplications = { };
 
         programs.opencode = {
