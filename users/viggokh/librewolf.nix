@@ -1,13 +1,12 @@
 {
   config,
   lib,
-  nixosConfig,
   pkgs,
   ...
 }:
 let
   configDir = "librewolf/librewolf";
-  chromeDir = "${configDir}/rlbrejaw.default-1796035583587/chrome";
+  chromeDir = "${configDir}/default/chrome";
   sideberyId = "{3c078156-979c-498b-8990-85f7987dd929}";
   extensions = {
     ${sideberyId} = "sidebery";
@@ -31,6 +30,7 @@ in
         StartPage = "homepage-locked";
       };
       NewTabPage = false;
+      DisplayBookmarksToolbar = "never";
       PasswordManagerEnabled = false;
       OfferToSaveLogins = false;
       ExtensionSettings = lib.mapAttrs (_: slug: {
@@ -46,6 +46,7 @@ in
   xdg.configFile = {
     "${configDir}/librewolf.overrides.cfg".text = ''
       defaultPref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
+      defaultPref("sidebar.position_start", false);
       defaultPref("sidebar.verticalTabs", false);
       defaultPref("identity.fxaccounts.enabled", true);
       defaultPref("services.sync.engine.addons", true);
@@ -56,8 +57,7 @@ in
       defaultPref("browser.tabs.closeWindowWithLastTab", false);
       defaultPref("browser.tabs.tabmanager.enabled", false);
     '';
-  }
-  // lib.optionalAttrs (nixosConfig.networking.hostName == "framework13") {
+
     "${chromeDir}/userChrome.css".text = ''
       #TabsToolbar { visibility: collapse !important; }
       #sidebar-header { display: none !important; }
