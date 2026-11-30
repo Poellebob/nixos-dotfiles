@@ -7,9 +7,10 @@
 let
   configDir = "librewolf/librewolf";
   profileRoot = "${config.xdg.configHome}/${configDir}";
+  bwLiteId = "bw-lite@bensarmiento.com";
   sideberyId = "{3c078156-979c-498b-8990-85f7987dd929}";
   pinnedExtensions = [
-    "78272b6fa58f4a1abaac99321d503a20@proton.me"
+    bwLiteId
     sideberyId
     "uBlock0@raymondhill.net"
   ];
@@ -17,7 +18,7 @@ let
     ${sideberyId} = "sidebery";
     "uBlock0@raymondhill.net" = "ublock-origin";
     "jid1-MnnxcxisBPnSXQ@jetpack" = "privacy-badger17";
-    "78272b6fa58f4a1abaac99321d503a20@proton.me" = "proton-pass";
+    ${bwLiteId} = "bw-lite";
     "{d7742d87-e61d-4b78-b8a1-b469842139fa}" = "vimium-ff";
     "addon@darkreader.org" = "darkreader";
     "chrome-mask@overengineer.dev" = "chrome-mask";
@@ -56,7 +57,9 @@ in
           installation_mode = if pinned then "force_installed" else "normal_installed";
           default_area = if pinned then "navbar" else "menupanel";
         }
-      ) extensions;
+      ) extensions // {
+        "78272b6fa58f4a1abaac99321d503a20@proton.me".installation_mode = "blocked";
+      };
       # Let Sidebery persist its own layout: v5.7 waits for a local one even when managed.
       "3rdparty".Extensions.${sideberyId} = builtins.fromJSON (builtins.readFile ./sidebery.json);
     };
