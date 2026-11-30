@@ -20,6 +20,15 @@ let
     "78272b6fa58f4a1abaac99321d503a20@proton.me" = "proton-pass";
     "{d7742d87-e61d-4b78-b8a1-b469842139fa}" = "vimium-ff";
     "addon@darkreader.org" = "darkreader";
+    "chrome-mask@overengineer.dev" = "chrome-mask";
+    "vpn@proton.ch" = "proton-vpn-firefox-extension";
+    "firefoxpwa@filips.si" = "pwas-for-firefox";
+    "kde-connect@0xc0dedbad.com" = "kde_connect";
+    "plasma-browser-integration@kde.org" = "plasma-integration";
+    "{ddc62400-f22d-4dd3-8b4a-05837de53c2e}" = "read-aloud";
+    "{74145f27-f039-47ce-a470-a662b129930a}" = "clearurls";
+    "@contain-facebook" = "facebook-container";
+    "danish@dictionaries.addons.mozilla.org" = "dansk-ordbog";
   };
 in
 {
@@ -68,6 +77,7 @@ in
       lockPref("sidebar.revamp", false);
       lockPref("sidebar.verticalTabs", false);
       lockPref("browser.toolbars.bookmarks.visibility", "never");
+      lockPref("browser.translations.neverTranslateLanguages", "da");
       defaultPref("identity.fxaccounts.enabled", true);
       defaultPref("services.sync.engine.addons", true);
       defaultPref("privacy.userContext.enabled", true);
