@@ -55,6 +55,8 @@
   home-manager = {
     useUserPackages = true;
     useGlobalPkgs = true;
+    backupFileExtension = "bak";
+    overwriteBackup = true;
     extraSpecialArgs = {
       inherit minima inputs;
       nixosConfig = config;
@@ -68,7 +70,7 @@
         home.stateVersion = "26.05";
         imports = [
           minima.homeModules.default
-          inputs.zen-browser.homeModules.default
+          ./librewolf.nix
           ./tmux.nix
         ];
 

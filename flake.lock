@@ -995,8 +995,7 @@
         "nixpkgs-unstable": "nixpkgs-unstable",
         "notsh": "notsh",
         "playit": "playit",
-        "sagetex-py": "sagetex-py",
-        "zen-browser": "zen-browser"
+        "sagetex-py": "sagetex-py"
       }
     },
     "sagetex-py": {
@@ -1265,29 +1264,6 @@
         "owner": "zaphoyd",
         "ref": "0.8.2",
         "repo": "websocketpp",
-        "type": "github"
-      }
-    },
-    "zen-browser": {
-      "inputs": {
-        "home-manager": [
-          "home-manager"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1774848370,
-        "narHash": "sha256-Esm+aiabP563BcUFfFUCIOlFaTxKUXPp6jw0LMAV7ik=",
-        "owner": "0xc000022070",
-        "repo": "zen-browser-flake",
-        "rev": "712c476500e96df74276be99bb3fa9631f494f3a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "0xc000022070",
-        "repo": "zen-browser-flake",
         "type": "github"
       }
     },

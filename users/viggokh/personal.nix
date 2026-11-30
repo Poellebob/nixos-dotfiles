@@ -61,40 +61,6 @@
       home.file.".config/Cemu/keys.txt".source =
         config.lib.file.mkOutOfStoreSymlink nixosConfig.age.secrets.cemu-keys.path;
 
-      programs.zen-browser.profiles.default.search = {
-        force = true;
-        default = "searxng";
-        engines = {
-          searxng = {
-            name = "SearXNG";
-            urls = [ { template = "http://127.0.0.1:8888/search?q={searchTerms}"; } ];
-            definedAliases = [ "@s" ];
-          };
-          google = {
-            name = "Google";
-            urls = [ { template = "https://www.google.com/search?q={searchTerms}"; } ];
-            definedAliases = [ "@g" ];
-          };
-          github = {
-            name = "GitHub";
-            urls = [ { template = "https://github.com/search?q={searchTerms}"; } ];
-            definedAliases = [ "@gh" ];
-          };
-          nixpkgs = {
-            name = "Nixpkgs";
-            urls = [ { template = "https://search.nixos.org/packages?query={searchTerms}"; } ];
-            icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
-            definedAliases = [ "@np" ];
-          };
-          mynixos = {
-            name = "My NixOS";
-            urls = [ { template = "https://mynixos.com/search?q={searchTerms}"; } ];
-            icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
-            definedAliases = [ "@nx" ];
-          };
-        };
-      };
-
       minima = {
         autostart = lib.optional nixosConfig.programs.steam.enable "steam -silent" ++ [
           "${pkgs.spotify}/bin/spotify --disable-gpu"

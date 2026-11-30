@@ -45,9 +45,6 @@
       jackett = prev.jackett.overrideAttrs (old: {
         doCheck = false;
       });
-      zen-browser = inputs.zen-browser.packages.${prev.stdenv.hostPlatform.system}.beta.override {
-        nativeMessagingHosts = [ pkgs.firefoxpwa-unwrapped ];
-      };
     })
     inputs.notsh.overlays.default
   ];
@@ -119,7 +116,7 @@
     };
     keybinds.custom = [
       {
-        exec = "${pkgs.zen-browser}/bin/zen-beta";
+        exec = lib.getExe config.home-manager.users.viggokh.programs.librewolf.finalPackage;
         bind = [
           "Main"
           "B"
@@ -312,7 +309,6 @@
     jemalloc
     appimage-run
     firefoxpwa-unwrapped
-    zen-browser
     qutebrowser
 
     # Shell
