@@ -103,6 +103,17 @@
           autostart = [
             "${pkgs.kdePackages.kdeconnect-kde}/bin/kdeconnectd"
           ];
+
+          keybinds.layout.toggleSplit = [ ];
+
+          hyprland.extraLua = /* lua */ ''
+            hl.window_rule({
+              match = {
+                class = "steam_app_1245620"
+              },
+              render_unfocused = true
+            })
+          '';
         };
       };
   };
