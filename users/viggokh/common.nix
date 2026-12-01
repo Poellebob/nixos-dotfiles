@@ -41,7 +41,6 @@
     shell = pkgs.zsh;
 
     packages = with pkgs; [
-      thunderbird
       neovide
       vscodium
       zed-editor
@@ -71,6 +70,7 @@
         imports = [
           minima.homeModules.default
           ./librewolf.nix
+          ./thunderbird.nix
           ./tmux.nix
           ./mime.nix
         ];
