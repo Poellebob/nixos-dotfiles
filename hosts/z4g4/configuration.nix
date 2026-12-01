@@ -126,7 +126,15 @@
 
   services.xserver.layout = "dk";
 
+  services.ratbagd.enable = true;
+
   environment.systemPackages = with pkgs; [
     swtpm
+    gimp
+    inkscape
+    kicad
+    protontricks
+    steam-rom-manager
+    piper
   ];
 }

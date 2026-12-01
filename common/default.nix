@@ -9,6 +9,7 @@
 {
   imports = [
     inputs.minima.nixosModules.default
+    inputs.nix-flatpak.nixosModules.nix-flatpak
   ];
 
   minima.tex = {
@@ -167,17 +168,12 @@
 
   services.gnome.gnome-keyring.enable = true;
 
-  systemd.services.flatpak-repo = {
-    wantedBy = [ "multi-user.target" ];
-    path = [ pkgs.flatpak ];
-    script = ''
-      flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
-    '';
-  };
-
   services = {
     printing.enable = true;
-    flatpak.enable = true;
+    flatpak = {
+      enable = true;
+      update.auto.enable = true;
+    };
     upower.enable = true;
     fwupd.enable = true;
     dbus.enable = true;

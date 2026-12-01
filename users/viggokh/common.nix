@@ -72,6 +72,7 @@
           minima.homeModules.default
           ./librewolf.nix
           ./tmux.nix
+          ./mime.nix
         ];
 
         home.sessionVariables = {
@@ -80,8 +81,6 @@
         home.shellAliases = {
           oc = "opencode";
         };
-
-        xdg.mimeApps.defaultApplications = { };
 
         programs.opencode = {
           enable = true;

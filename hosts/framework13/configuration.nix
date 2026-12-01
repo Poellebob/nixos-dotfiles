@@ -157,5 +157,18 @@
 
   services.xserver.layout = "dk";
 
-  environment.systemPackages = with pkgs; [ ];
+  services.ratbagd.enable = true;
+
+  services.flatpak.packages = [
+    "com.stremio.Stremio"
+  ];
+
+  environment.systemPackages = with pkgs; [
+    gimp
+    inkscape
+    kicad
+    protontricks
+    steam-rom-manager
+    piper
+  ];
 }

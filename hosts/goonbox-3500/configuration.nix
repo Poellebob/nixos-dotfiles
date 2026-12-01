@@ -275,6 +275,12 @@ in
     options = [ "nofail" ];
   };
 
+  services.ratbagd.enable = true;
+
+  services.flatpak.packages = [
+    "com.stremio.Stremio"
+  ];
+
   environment.systemPackages = with pkgs; [
     vrrun
     inputs.blender-cuda.packages.${pkgs.stdenv.hostPlatform.system}.blender-with-cuda
@@ -291,5 +297,12 @@ in
     freerdp
     dolphin-emu
     moonlight-qt
+    gimp
+    inkscape
+    kicad
+    protontricks
+    steam-rom-manager
+    piper
+    qpwgraph
   ];
 }
