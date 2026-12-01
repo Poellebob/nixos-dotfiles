@@ -113,6 +113,36 @@
               },
               render_unfocused = true
             })
+
+            -- LibreWolf can set the extension title after the popup is mapped.
+            local function floatBwLite(w)
+              if not w or not w.mapped or w.class ~= "librewolf"
+                or not w.title or w.title:find("Extension: (BW Lite) - BW Lite", 1, true) ~= 1 then
+                return
+              end
+
+              local fullscreen = w.fullscreen ~= 0 or w.fullscreen_client ~= 0
+              local resize = fullscreen or not w.floating or w.size.x > 384 or w.size.y > 186
+              if fullscreen then
+                hl.dispatch(hl.dsp.window.fullscreen_state({ window = w, internal = 0, client = 0 }))
+              end
+              if not w.floating then
+                hl.dispatch(hl.dsp.window.float({ window = w, action = "set" }))
+              end
+              if resize then
+                hl.dispatch(hl.dsp.window.resize({ window = w, x = 384, y = 186 }))
+                hl.dispatch(hl.dsp.window.center({ window = w }))
+              end
+            end
+
+            hl.on("window.open", floatBwLite)
+            hl.on("window.title", floatBwLite)
+            hl.on("window.fullscreen", function(w)
+              if w and w.class == "librewolf" and (w.fullscreen ~= 0 or w.fullscreen_client ~= 0) then
+                -- Let Hyprland finish applying the maximize request before undoing it.
+                hl.timer(function() floatBwLite(w) end, { timeout = 1, type = "oneshot" })
+              end
+            end)
           '';
         };
       };

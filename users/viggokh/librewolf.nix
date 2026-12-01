@@ -76,6 +76,8 @@ in
       defaultPref("privacy.resistFingerprinting", false);
       defaultPref("privacy.fingerprintingProtection", true);
       defaultPref("privacy.fingerprintingProtection.overrides", "+AllTargets,-CSSPrefersColorScheme");
+      // Keep website logins across restarts without disabling other shutdown cleanup.
+      defaultPref("privacy.clearOnShutdown_v2.cookiesAndStorage", false);
       lockPref("sidebar.position_start", false);
       lockPref("sidebar.revamp", false);
       lockPref("sidebar.verticalTabs", false);
