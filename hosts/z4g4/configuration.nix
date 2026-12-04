@@ -13,6 +13,29 @@
     ./hardware-configuration.nix
   ];
 
+  home-manager.users.viggokh.accounts.email.accounts."vk@nordic-subsea.dk" = {
+    address = "vk@nordic-subsea.dk";
+    realName = "Viggo Kirkegaard Helstrup";
+    userName = "vk@nordic-subsea.dk";
+    imap = {
+      host = "outlook.office365.com";
+      port = 993;
+      authentication = "xoauth2";
+    };
+    smtp = {
+      host = "smtp.office365.com";
+      port = 587;
+      authentication = "xoauth2";
+      tls.useStartTls = true;
+    };
+    thunderbird = {
+      enable = true;
+      perIdentitySettings = id: {
+        "mail.identity.id_${id}.reply_on_top" = 1;
+      };
+    };
+  };
+
   minima = {
     enable = true;
     enableNvidia = true;

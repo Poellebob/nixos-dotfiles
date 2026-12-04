@@ -432,11 +432,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1787797243,
-        "narHash": "sha256-8+Q7NOB7RPajRjA4pbCDLzqH+MTjnG9x6LUPLfL2joA=",
+        "lastModified": 1793193205,
+        "narHash": "sha256-X6xa6sGA7RnJQuZGbFMC+K+KToWAlBDCCjJXfTwEPsw=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "99c9ec63390f1d8c14d95d9e8b17cc29cfbd4e11",
+        "rev": "095fef2f265c3c0da4fe315efba8f8a04495ab34",
         "type": "github"
       },
       "original": {
@@ -624,15 +624,16 @@
           "nixpkgs"
         ],
         "nixvim": "nixvim",
+        "quickshell": "quickshell",
         "scroll-flake": "scroll-flake",
         "stylix": "stylix"
       },
       "locked": {
-        "lastModified": 1791787348,
-        "narHash": "sha256-F7p9xuLEs4wvTnbxBQ7T8FtfMUckYi+w5LxmGLnrThc=",
+        "lastModified": 1796284554,
+        "narHash": "sha256-lUAmR4BFeZKvypGzANdcR58aWvIY/LvPHKxwJHIivtA=",
         "owner": "Poellebob",
         "repo": "minima-shell",
-        "rev": "052bca9e6c13e1b02dfddd1ca1e2e8e1063d4d96",
+        "rev": "05e09ad88a07731936fa29f74f81ab9f5dbeccee",
         "type": "github"
       },
       "original": {
@@ -979,6 +980,27 @@
         "owner": "playit-cloud",
         "repo": "playit-agent",
         "type": "github"
+      }
+    },
+    "quickshell": {
+      "inputs": {
+        "nixpkgs": [
+          "minima",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1792651682,
+        "narHash": "sha256-TiCGqLMpNIy7FERewgfKVluPsLVF96uc6x6xwZnMjdQ=",
+        "ref": "refs/heads/master",
+        "rev": "9b0f339b19057f4731bf3b48293307d7ef241671",
+        "revCount": 879,
+        "type": "git",
+        "url": "https://git.outfoxxed.me/outfoxxed/quickshell"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://git.outfoxxed.me/outfoxxed/quickshell"
       }
     },
     "re2-src": {
