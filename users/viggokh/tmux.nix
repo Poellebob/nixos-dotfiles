@@ -31,7 +31,7 @@ in
 
     extraConfig = ''
       set -g set-titles on
-      set -g set-titles-string "#W"
+      set -g set-titles-string "#{pane_title}"
 
       bind | split-window -h -c "#{pane_current_path}"
       bind - split-window -v -c "#{pane_current_path}"
@@ -43,7 +43,12 @@ in
       bind k select-pane -U
       bind l select-pane -R
 
-      set -as terminal-features ",xterm-kitty:RGB:usstyle:hyperlinks"
+      set -as terminal-features ",xterm-kitty:RGB:usstyle:hyperlinks:extkeys"
+      set -as terminal-features ",alacritty*:extkeys,foot*:extkeys,xterm-ghostty:extkeys,wezterm:extkeys"
+      # tmux normally requests xterm modifyOtherKeys; these use the Kitty protocol.
+      set -as terminal-overrides ',xterm-kitty:Eneks=\E[>1u:Dseks=\E[<u,alacritty*:Eneks=\E[>1u:Dseks=\E[<u'
+      set -s extended-keys always
+      set -s extended-keys-format csi-u
       set -g allow-passthrough on
       set -g renumber-windows on
       set -g focus-events on
@@ -60,8 +65,8 @@ in
       set -g status-right ""
 
       set -g window-status-separator " "
-      set -g window-status-format "#[bg=${c.mantle},fg=${c.overlay0}] #I:#W "
-      set -g window-status-current-format "#[bg=${c.surface0},fg=${c.blue},bold] #I:#W #[default]"
+      set -g window-status-format "#[bg=${c.mantle},fg=${c.overlay0}] #I:#{=/22/...:pane_title} "
+      set -g window-status-current-format "#[bg=${c.surface0},fg=${c.blue},bold] #I:#{=/22/...:pane_title} #[default]"
     '';
   };
 }

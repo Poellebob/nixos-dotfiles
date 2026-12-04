@@ -7,6 +7,17 @@
 let
   configDir = "librewolf/librewolf";
   profileRoot = "${config.xdg.configHome}/${configDir}";
+  defaultProfilesIni = pkgs.writeText "librewolf-profiles.ini" ''
+    [General]
+    StartWithLastProfile=1
+    Version=2
+
+    [Profile0]
+    Name=default
+    IsRelative=1
+    Path=default
+    Default=1
+  '';
   bwLiteId = "bw-lite@bensarmiento.com";
   sideberyId = "{3c078156-979c-498b-8990-85f7987dd929}";
   pinnedExtensions = [
@@ -20,7 +31,6 @@ let
     "jid1-MnnxcxisBPnSXQ@jetpack" = "privacy-badger17";
     ${bwLiteId} = "bw-lite";
     "{d7742d87-e61d-4b78-b8a1-b469842139fa}" = "vimium-ff";
-    "addon@darkreader.org" = "darkreader";
     "chrome-mask@overengineer.dev" = "chrome-mask";
     "vpn@proton.ch" = "proton-vpn-firefox-extension";
     "firefoxpwa@filips.si" = "pwas-for-firefox";
@@ -58,6 +68,7 @@ in
           default_area = if pinned then "navbar" else "menupanel";
         }
       ) extensions // {
+        "addon@darkreader.org".installation_mode = "blocked";
         "78272b6fa58f4a1abaac99321d503a20@proton.me".installation_mode = "blocked";
       };
       # Let Sidebery persist its own layout: v5.7 waits for a local one even when managed.
@@ -139,17 +150,27 @@ in
     '';
   };
 
-  # LibreWolf generates profile directory names; do not replace any profile's own CSS.
+  # Seed a new registry without replacing LibreWolf's existing profiles or their CSS.
   home.activation.librewolfChrome = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
-    for prefs in ${lib.escapeShellArg profileRoot}/*/prefs.js; do
-      [ -f "$prefs" ] || continue
-      chrome="''${prefs%/prefs.js}/chrome"
+    librewolfRoot=${lib.escapeShellArg profileRoot}
+    linkLibreWolfChrome() {
+      local chrome="$1/chrome" sheet
       for sheet in userChrome.css userContent.css; do
         if [ ! -e "$chrome/$sheet" ] && [ ! -L "$chrome/$sheet" ]; then
           run mkdir -p -- "$chrome"
-          run ln -s -- ${lib.escapeShellArg profileRoot}/"$sheet" "$chrome/$sheet"
+          run ln -s -- "$librewolfRoot/$sheet" "$chrome/$sheet"
         fi
       done
+    }
+
+    if [ ! -e "$librewolfRoot/profiles.ini" ] && [ ! -L "$librewolfRoot/profiles.ini" ]; then
+      linkLibreWolfChrome "$librewolfRoot/default"
+      run cp --no-preserve=mode --update=none -- ${defaultProfilesIni} "$librewolfRoot/profiles.ini"
+    fi
+
+    for prefs in "$librewolfRoot"/*/prefs.js; do
+      [ -f "$prefs" ] || continue
+      linkLibreWolfChrome "''${prefs%/prefs.js}"
     done
   '';
 }
