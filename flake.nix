@@ -74,8 +74,9 @@
       ...
     }@inputs:
     let
-      devenvUnstableOverlay = final: prev: {
+      unstableOverlay = final: prev: {
         devenv = nixpkgs-unstable.legacyPackages.${prev.system}.devenv;
+        vesktop = nixpkgs-unstable.legacyPackages.${prev.system}.vesktop;
       };
     in
     {
@@ -88,7 +89,7 @@
           ./hosts/goonbox-3500/configuration.nix
           {
             nixpkgs.overlays = [
-              devenvUnstableOverlay
+              unstableOverlay
               inputs.nix-cachyos-kernel.overlays.pinned
             ];
 
@@ -115,7 +116,7 @@
           agenix.nixosModules.default
           home-manager.nixosModules.home-manager
           ./hosts/framework13/configuration.nix
-          { nixpkgs.overlays = [ devenvUnstableOverlay ]; }
+          { nixpkgs.overlays = [ unstableOverlay ]; }
         ];
         specialArgs = { inherit minima inputs; };
       };
@@ -126,7 +127,7 @@
           agenix.nixosModules.default
           home-manager.nixosModules.home-manager
           ./hosts/z4g4/configuration.nix
-          { nixpkgs.overlays = [ devenvUnstableOverlay ]; }
+          { nixpkgs.overlays = [ unstableOverlay ]; }
         ];
         specialArgs = { inherit minima inputs; };
       };
@@ -137,7 +138,7 @@
           nixos-wsl.nixosModules.default
           home-manager.nixosModules.home-manager
           ./hosts/wsl/configuration.nix
-          { nixpkgs.overlays = [ devenvUnstableOverlay ]; }
+          { nixpkgs.overlays = [ unstableOverlay ]; }
         ];
         specialArgs = { inherit minima inputs; };
       };
