@@ -75,8 +75,8 @@
     }@inputs:
     let
       unstableOverlay = final: prev: {
-        devenv = nixpkgs-unstable.legacyPackages.${prev.system}.devenv;
-        vesktop = nixpkgs-unstable.legacyPackages.${prev.system}.vesktop;
+        devenv = nixpkgs-unstable.legacyPackages.${prev.stdenv.hostPlatform.system}.devenv;
+        vesktop = nixpkgs-unstable.legacyPackages.${prev.stdenv.hostPlatform.system}.vesktop;
       };
     in
     {

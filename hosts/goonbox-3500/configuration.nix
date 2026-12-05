@@ -151,7 +151,7 @@ in
 
   console.keyMap = "dk-latin1";
 
-  services.xserver.layout = "dk";
+  services.xserver.xkb.layout = "dk";
 
   programs.virt-manager.enable = true;
 
