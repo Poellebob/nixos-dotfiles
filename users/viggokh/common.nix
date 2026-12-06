@@ -16,6 +16,7 @@
       (final: prev: {
         qutebrowser = prev.qutebrowser.override { enableWideVine = true; };
       })
+      (import ../../overlays/keyguard.nix)
     ];
     config = {
       permittedInsecurePackages = [
@@ -23,6 +24,9 @@
       ];
     };
   };
+
+  # polkit loads Keyguard's unlock action from the system profile, not the user profile.
+  environment.systemPackages = [ pkgs.keyguard ];
 
   programs.zsh.enable = true;
 
