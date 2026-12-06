@@ -41,6 +41,7 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nixvim.url = "github:nix-community/nixvim";
 
     sagetex-py.url = "github:poellebob/sagetex-py-flake";
     blender-cuda.url = "github:adithyagenie/blender-cuda-nixos";

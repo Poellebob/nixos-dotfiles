@@ -35,10 +35,6 @@
         plantuml
         ;
     };
-    spell = [
-      "en"
-      "da"
-    ];
   };
 
   nixpkgs.overlays = [
@@ -270,7 +266,6 @@
     gamescope
 
     # Desktop
-    kitty
     wl-clipboard
     brightnessctl
     wineWow64Packages.full

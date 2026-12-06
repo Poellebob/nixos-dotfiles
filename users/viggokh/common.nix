@@ -66,6 +66,8 @@
     };
     users.viggokh =
       {
+        config,
+        lib,
         pkgs,
         ...
       }:
@@ -73,15 +75,22 @@
         home.stateVersion = "26.05";
         imports = [
           minima.homeModules.default
+          inputs.nixvim.homeModules.nixvim
+          ./nixvim
+          ./shell.nix
+          ./terminal.nix
           ./librewolf.nix
           ./thunderbird.nix
           ./tmux.nix
           ./mime.nix
         ];
 
-        home.sessionVariables = {
-          EDITOR = "nvim";
-        };
+        programs.zsh.shellAliases.lock = "qs -c ${lib.escapeShellArg config.minima.quickshellConfigName} ipc call minimaLock open";
+        xdg.configFile.kdeglobals.text = lib.mkAfter ''
+          [General]
+          TerminalApplication=kitty
+          TerminalService=kitty.desktop
+        '';
         home.shellAliases = {
           oc = "opencode";
         };
@@ -95,8 +104,8 @@
 
         minima = {
           enable = true;
+          terminal.command = lib.getExe config.programs.kitty.package;
 
-          shell.enable = true;
           theming.enable = true;
 
           darkTheme = true;

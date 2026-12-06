@@ -1,4 +1,4 @@
-{ config, pkgs, inputs, minima, ... }:
+{ pkgs, inputs, ... }:
 
 {
   imports = [
@@ -64,7 +64,6 @@
 
   environment.systemPackages = with pkgs; [
     git
-    neovim
     curl
     wget
     ripgrep
@@ -77,20 +76,13 @@
 
   home-manager = {
     useUserPackages = true;
-    extraSpecialArgs = { inherit minima inputs; nixosConfig = config; };
-    users.viggokh = { config, pkgs, lib, ... }: {
+    users.viggokh = {
       home.stateVersion = "26.05";
-      imports = [ minima.homeModules.default ];
-
-      minima = {
-        enable = true;
-        shell.enable = true;
-        theming.enable = false;
-        desktop = {
-          enable = false;
-          xdgPortal = false;
-        };
-      };
+      imports = [
+        inputs.nixvim.homeModules.nixvim
+        ../../users/viggokh/nixvim
+        ../../users/viggokh/shell.nix
+      ];
     };
   };
 

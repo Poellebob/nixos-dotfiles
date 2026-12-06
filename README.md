@@ -1,5 +1,11 @@
 # My nixos configuration
 
+## Shell and editor
+
+`users/viggokh/` owns the Zsh, Kitty, and Nixvim settings. WSL uses the same
+shell and editor without Kitty or Minima. On desktop hosts, Super+Enter still
+launches Kitty through Minima.
+
 ## Homelab WireGuard
 
 `framework13` (`10.77.0.10`) and `goonbox-3500` (`10.77.0.11`) start
