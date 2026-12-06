@@ -19,6 +19,7 @@ let
     Default=1
   '';
   bwLiteId = "bw-lite@bensarmiento.com";
+  keyguardId = "browser@keyguard.dev";
   sideberyId = "{3c078156-979c-498b-8990-85f7987dd929}";
   pinnedExtensions = [
     bwLiteId
@@ -68,6 +69,7 @@ in
           default_area = if pinned then "navbar" else "menupanel";
         }
       ) extensions // {
+        ${keyguardId}.installation_mode = "blocked";
         "addon@darkreader.org".installation_mode = "blocked";
         "78272b6fa58f4a1abaac99321d503a20@proton.me".installation_mode = "blocked";
       };
@@ -78,6 +80,7 @@ in
 
   # Home Manager targets the legacy path for both overrides and native messaging.
   mozilla.librewolfNativeMessagingHosts = lib.mkForce [ ];
+
   xdg.configFile = {
     "${configDir}/librewolf.overrides.cfg".text = ''
       lockPref("toolkit.legacyUserProfileCustomizations.stylesheets", true);

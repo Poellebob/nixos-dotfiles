@@ -117,6 +117,16 @@
               render_unfocused = true
             })
 
+            local bwLiteWidth, bwLiteHeight = 384, 260
+            -- BW Lite can request a smaller height after drawing its contents.
+            hl.window_rule({
+              match = {
+                class = "librewolf",
+                title = [[^Extension: \(BW Lite\) - BW Lite.*$]],
+              },
+              min_size = "1 " .. bwLiteHeight,
+            })
+
             -- LibreWolf can set the extension title after the popup is mapped.
             local function floatBwLite(w)
               if not w or not w.mapped or w.class ~= "librewolf"
@@ -125,7 +135,9 @@
               end
 
               local fullscreen = w.fullscreen ~= 0 or w.fullscreen_client ~= 0
-              local resize = fullscreen or not w.floating or w.size.x > 384 or w.size.y > 186
+              local reset = fullscreen or not w.floating
+              local resize = reset or w.size.x > bwLiteWidth or w.size.y < bwLiteHeight
+              local height = reset and bwLiteHeight or math.max(w.size.y, bwLiteHeight)
               if fullscreen then
                 hl.dispatch(hl.dsp.window.fullscreen_state({ window = w, internal = 0, client = 0 }))
               end
@@ -133,7 +145,7 @@
                 hl.dispatch(hl.dsp.window.float({ window = w, action = "set" }))
               end
               if resize then
-                hl.dispatch(hl.dsp.window.resize({ window = w, x = 384, y = 186 }))
+                hl.dispatch(hl.dsp.window.resize({ window = w, x = bwLiteWidth, y = height }))
                 hl.dispatch(hl.dsp.window.center({ window = w }))
               end
             end
