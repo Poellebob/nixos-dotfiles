@@ -21,26 +21,6 @@
     };
   };
 
-  services.searx = {
-    enable = true;
-    redisCreateLocally = true;
-    environmentFile = config.age.secrets.searxng-secret.path;
-    settings = {
-      server = {
-        bind_address = "127.0.0.1";
-        port = 8888;
-      };
-      general = {
-        debug = false;
-        instance_name = "searx";
-      };
-      ui = {
-        default_theme = "simple";
-        theme_args.simple_style = "auto";
-      };
-    };
-  };
-
   users.users.viggokh.packages = with pkgs; [
     cemu
     ryubing

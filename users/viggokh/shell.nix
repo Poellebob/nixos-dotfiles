@@ -11,7 +11,7 @@
     openssh
   ];
 
-  services.ssh-agent.enable = lib.mkDefault true;
+  services.ssh-agent.enable = true;
 
   programs = {
     bat = {
@@ -57,27 +57,6 @@
       autosuggestion.enable = true;
       syntaxHighlighting.enable = true;
 
-      # Starship takes over on terminals other than TERM=dumb.
-      initContent = ''
-        git_prompt() {
-          local branch git_status dirty=""
-          branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null \
-            || git rev-parse --short HEAD 2>/dev/null) || return
-
-          git_status=$(git status --porcelain 2>/dev/null)
-          [[ -n $git_status ]] && dirty='[*]'
-
-          print -r -- " %F{magenta}''${branch//\%/%%}$dirty%f"
-        }
-
-        PS1='%(?..%F{red}%?%f )%F{cyan}%~%f$(git_prompt)
-        %F{8}->%f '
-
-        # nvim is supplied by the host's editor configuration.
-        zv() { local prev="$PWD"; z "$1" || return; nvim .; builtin cd "$prev"; }
-        ziv() { local prev="$PWD"; zi || return; nvim .; builtin cd "$prev"; }
-      '';
-
       # eza's integration supplies ls, ll, la, lla, and lt.
       shellAliases = {
         cd = "z";
@@ -101,8 +80,8 @@
         add_newline = true;
         directory.style = "cyan";
         character = {
-          success_symbol = "[❯](green)";
-          error_symbol = "[❯](red)";
+          success_symbol = "[>](green)";
+          error_symbol = "[>](red)";
         };
         git_branch = {
           style = "purple";
