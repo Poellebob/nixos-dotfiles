@@ -33,6 +33,9 @@ in
       set -g set-titles on
       set -g set-titles-string "#{pane_title}"
 
+      # Refresh the Wayland clipboard connection when attaching to an existing server.
+      set -ag update-environment "WAYLAND_DISPLAY XDG_RUNTIME_DIR"
+
       bind | split-window -h -c "#{pane_current_path}"
       bind - split-window -v -c "#{pane_current_path}"
       bind c new-window -c "#{pane_current_path}"
