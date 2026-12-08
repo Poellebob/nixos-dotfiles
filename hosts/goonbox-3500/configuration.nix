@@ -64,13 +64,14 @@ in
         workspace = 1;
         primary = true;
       };
-      HDMI-A-1 = {
-        res = "3840x2160";
+      DP-2 = {
+        res = "2560x1440";
+        hz = 60;
         position = {
           x = -1920;
           y = 0;
         };
-        scale = 2.0;
+        scale = 1.333333;
         workspace = 10;
       };
     };
