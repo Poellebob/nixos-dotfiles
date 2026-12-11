@@ -65,6 +65,7 @@
         df = "duf";
         top = "btop";
         lg = "lazygit";
+        less = "less -R";
         hibernate = "systemctl hibernate";
         suspend = "systemctl suspend";
         reboot = "systemctl reboot";
