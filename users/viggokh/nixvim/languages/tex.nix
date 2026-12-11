@@ -1,8 +1,6 @@
 {
-  programs.nixvim.plugins.lsp.servers.ltex = {
+  programs.nixvim.lsp.servers.ltex_plus = {
     enable = true;
-    settings = {
-      loadLangs = [ "en-US" ];
-    };
+    config.settings.ltex.loadLangs = [ "en-US" ];
   };
 }

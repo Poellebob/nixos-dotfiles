@@ -81,7 +81,7 @@
           ./terminal.nix
           ./librewolf.nix
           ./thunderbird.nix
-          ./tmux.nix
+          ./zellij.nix
           ./mime.nix
         ];
 

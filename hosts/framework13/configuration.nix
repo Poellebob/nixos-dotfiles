@@ -57,11 +57,6 @@
 
     consoleLogLevel = 3;
 
-    initrd = {
-      verbose = false;
-      systemd.enable = true;
-    };
-
     kernelPackages = pkgs.linuxPackages_latest;
 
     kernelParams = [

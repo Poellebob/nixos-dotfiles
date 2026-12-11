@@ -14,7 +14,7 @@
       };
     };
 
-    clipboard-image = lib.mkIf pkgs.stdenv.isDarwin {
+    clipboard-image = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
       enable = true;
       clipboardPackage = pkgs.pngpaste;
     };

@@ -89,11 +89,6 @@ in
 
     consoleLogLevel = 3;
 
-    initrd = {
-      verbose = false;
-      systemd.enable = true;
-    };
-
     kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore;
 
     kernelParams = [

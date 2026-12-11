@@ -9,7 +9,7 @@
   };
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
 
@@ -33,12 +33,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    millennium = {
-      url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
-    };
-
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixvim.url = "github:nix-community/nixvim";
@@ -66,7 +62,6 @@
       nixpkgs,
       nixpkgs-unstable,
       home-manager,
-      millennium,
       sagetex-py,
       playit,
       agenix,
@@ -77,6 +72,7 @@
     let
       unstableOverlay = final: prev: {
         devenv = nixpkgs-unstable.legacyPackages.${prev.stdenv.hostPlatform.system}.devenv;
+        opencode = nixpkgs-unstable.legacyPackages.${prev.stdenv.hostPlatform.system}.opencode;
         vesktop = nixpkgs-unstable.legacyPackages.${prev.stdenv.hostPlatform.system}.vesktop;
       };
     in
