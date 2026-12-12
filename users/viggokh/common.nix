@@ -107,6 +107,7 @@
           ];
           cli = {
             diffs.source = "turn";
+            tabs.mode = "off";
             keybinds."agent.cycle" = [
               "tab"
               "shift+tab"
