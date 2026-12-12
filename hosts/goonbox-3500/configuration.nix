@@ -11,6 +11,32 @@ let
     cudaSupport = true;
   };
 
+  displayAudioProfiles = pkgs.writeText "goonbox-display-audio.conf" ''
+    [General]
+    auto-profiles = no
+
+    [Mapping hdmi-stereo]
+    description = Digital Stereo (HDMI)
+    device-strings = hdmi:%f
+    paths-output = hdmi-output-0
+    channel-map = left,right
+    priority = 9
+    direction = output
+
+    [Mapping hdmi-stereo-extra1]
+    description = Digital Stereo (HDMI 2)
+    device-strings = hdmi:%f,1
+    paths-output = hdmi-output-1
+    channel-map = left,right
+    priority = 7
+    direction = output
+
+    [Profile display-stereo]
+    description = Samsung Monitor and LG TV
+    output-mappings = hdmi-stereo hdmi-stereo-extra1
+    priority = 6000
+  '';
+
   vrrun = pkgs.writeShellScriptBin "vrrun" ''
     exec env \
       PRESSURE_VESSEL_FILESYSTEMS_RW="$XDG_RUNTIME_DIR/wivrn/comp_ipc" \
@@ -277,8 +303,27 @@ in
 
   services.ratbagd.enable = true;
 
+  services.pipewire.wireplumber.extraConfig."60-display-audio" = {
+    "monitor.alsa.rules" = [
+      {
+        matches = [ { "device.name" = "alsa_card.pci-0000_01_00.1"; } ];
+        # Expose both display sinks without choosing a default output.
+        actions.update-props = {
+          "api.alsa.use-ucm" = false;
+          "device.profile-set" = "${displayAudioProfiles}";
+        };
+      }
+    ];
+  };
+
   services.flatpak.packages = [
     "com.stremio.Stremio"
+  ];
+
+  # Stremio's WebKit UI renders blank on native Wayland on this host.
+  services.flatpak.overrides.settings."com.stremio.Stremio".Context.sockets = [
+    "x11"
+    "!wayland"
   ];
 
   environment.systemPackages = with pkgs; [
