@@ -21,6 +21,16 @@
     };
   };
 
+  services.flatpak.packages = [
+    "com.stremio.Stremio"
+  ];
+
+  # Stremio's WebKit UI renders blank on native Wayland on this host.
+  services.flatpak.overrides.settings."com.stremio.Stremio".Context.sockets = [
+    "x11"
+    "!wayland"
+  ];
+
   users.users.viggokh.packages = with pkgs; [
     cemu
     ryubing

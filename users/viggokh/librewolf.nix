@@ -97,6 +97,7 @@ in
       lockPref("sidebar.revamp", false);
       lockPref("sidebar.verticalTabs", false);
       lockPref("browser.toolbars.bookmarks.visibility", "never");
+      lockPref("browser.fireButton.enabled", false);
       lockPref("browser.translations.neverTranslateLanguages", "da");
       defaultPref("identity.fxaccounts.enabled", true);
       defaultPref("services.sync.engine.addons", true);
@@ -116,6 +117,11 @@ in
       #browser:has(> #sidebar-box[sidebarcommand="${sideberySidebarId}"]:not([hidden])) {
         & > #sidebar-box {
           padding-inline: 0 !important;
+        }
+
+        & > #sidebar-box,
+        & > #sidebar-box #sidebar {
+          border-radius: 0 !important;
         }
       }
 

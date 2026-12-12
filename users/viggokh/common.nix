@@ -97,6 +97,30 @@
 
         programs.opencode = {
           enable = true;
+          mutableSettings = true;
+          settings.permissions = [
+            {
+              action = "edit";
+              resource = "*";
+              effect = "ask";
+            }
+          ];
+          cli = {
+            diffs.source = "turn";
+            keybinds."agent.cycle" = [
+              "tab"
+              "shift+tab"
+            ];
+            session = {
+              grouping = "none";
+              permissions = "prompt";
+              verbosity = "high";
+            };
+            mini = {
+              tools = "show";
+              shell_output = "show";
+            };
+          };
           agents = {
             chat = ./opencode/chat.md;
           };

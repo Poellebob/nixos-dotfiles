@@ -11,32 +11,6 @@ let
     cudaSupport = true;
   };
 
-  displayAudioProfiles = pkgs.writeText "goonbox-display-audio.conf" ''
-    [General]
-    auto-profiles = no
-
-    [Mapping hdmi-stereo]
-    description = Digital Stereo (HDMI)
-    device-strings = hdmi:%f
-    paths-output = hdmi-output-0
-    channel-map = left,right
-    priority = 9
-    direction = output
-
-    [Mapping hdmi-stereo-extra1]
-    description = Digital Stereo (HDMI 2)
-    device-strings = hdmi:%f,1
-    paths-output = hdmi-output-1
-    channel-map = left,right
-    priority = 7
-    direction = output
-
-    [Profile display-stereo]
-    description = Samsung Monitor and LG TV
-    output-mappings = hdmi-stereo hdmi-stereo-extra1
-    priority = 6000
-  '';
-
   vrrun = pkgs.writeShellScriptBin "vrrun" ''
     exec env \
       PRESSURE_VESSEL_FILESYSTEMS_RW="$XDG_RUNTIME_DIR/wivrn/comp_ipc" \
@@ -46,12 +20,16 @@ let
   '';
 in
 {
+  # Match the VirtualBox host module to the pinned CachyOS kernel packages.
+  disabledModules = [ "virtualisation/virtualbox-host.nix" ];
   imports = [
+    ./display-audio.nix
     ../../common
     (import ../../common/homelab-wireguard.nix "10.77.0.11")
     ../../users/viggokh
     ./hardware-configuration.nix
     inputs.home-manager.nixosModules.home-manager
+    "${inputs.nix-cachyos-kernel.inputs.nixpkgs.outPath}/nixos/modules/virtualisation/virtualbox-host.nix"
   ];
 
   nixpkgs.overlays = [
@@ -184,20 +162,13 @@ in
   };
 
   virtualisation.virtualbox.host.enable = true;
+  virtualisation.virtualbox.host.package = pkgs.virtualboxHardened;
   virtualisation.virtualbox.host.enableExtensionPack = true;
   users.extraGroups.vboxusers.members = [ "viggokh" ];
 
   programs.steam = {
     enable = true;
     extest.enable = true;
-    # TODO: remove once on nixos-26.11 (or when the "nixos/steam: use 64-bit extest" fix
-    # lands in nixos-26.05); our pinned 26.05 still preloads the 32-bit extest, which the
-    # 64-bit Steam client (steamrt64) rejects, breaking Steam Input's joystick mouse.
-    package = pkgs.steam.override (prev: {
-      extraEnv = (prev.extraEnv or { }) // {
-        LD_PRELOAD = "${pkgs.extest}/lib/libextest.so";
-      };
-    });
     extraPackages = with pkgs; [
       hidapi
     ];
@@ -302,29 +273,6 @@ in
   };
 
   services.ratbagd.enable = true;
-
-  services.pipewire.wireplumber.extraConfig."60-display-audio" = {
-    "monitor.alsa.rules" = [
-      {
-        matches = [ { "device.name" = "alsa_card.pci-0000_01_00.1"; } ];
-        # Expose both display sinks without choosing a default output.
-        actions.update-props = {
-          "api.alsa.use-ucm" = false;
-          "device.profile-set" = "${displayAudioProfiles}";
-        };
-      }
-    ];
-  };
-
-  services.flatpak.packages = [
-    "com.stremio.Stremio"
-  ];
-
-  # Stremio's WebKit UI renders blank on native Wayland on this host.
-  services.flatpak.overrides.settings."com.stremio.Stremio".Context.sockets = [
-    "x11"
-    "!wayland"
-  ];
 
   environment.systemPackages = with pkgs; [
     vrrun

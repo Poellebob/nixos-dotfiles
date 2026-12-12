@@ -154,10 +154,6 @@
 
   services.ratbagd.enable = true;
 
-  services.flatpak.packages = [
-    "com.stremio.Stremio"
-  ];
-
   environment.systemPackages = with pkgs; [
     gimp
     inkscape
