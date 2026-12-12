@@ -21,6 +21,7 @@ let
   bwLiteId = "bw-lite@bensarmiento.com";
   keyguardId = "browser@keyguard.dev";
   sideberyId = "{3c078156-979c-498b-8990-85f7987dd929}";
+  sideberySidebarId = "${lib.replaceStrings [ "{" "}" ] [ "_" "_" ] sideberyId}-sidebar-action";
   pinnedExtensions = [
     bwLiteId
     sideberyId
@@ -111,6 +112,12 @@ in
       #TabsToolbar { display: none !important; }
       #sidebar-header { display: none !important; }
       #nav-bar #fxa-toolbar-menu-button { display: none !important; }
+
+      #browser:has(> #sidebar-box[sidebarcommand="${sideberySidebarId}"]:not([hidden])) {
+        & > #sidebar-box {
+          padding-inline: 0 !important;
+        }
+      }
 
       #sidebar-button,
       #wrapper-sidebar-button,

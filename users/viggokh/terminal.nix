@@ -13,6 +13,7 @@
       background_opacity = toString 0.8;
       font_family = "JetBrainsMono Nerd Font";
       font_size = toString 13.0;
+      remember_window_size = false;
     };
     keybindings = {
       "ctrl+shift+c" = "copy_to_clipboard";
