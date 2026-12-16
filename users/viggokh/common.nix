@@ -88,8 +88,8 @@
         programs.zsh.shellAliases.lock = "qs -c ${lib.escapeShellArg config.minima.quickshellConfigName} ipc call minimaLock open";
         xdg.configFile.kdeglobals.text = lib.mkAfter ''
           [General]
-          TerminalApplication=kitty
-          TerminalService=kitty.desktop
+          TerminalApplication=zellij terminal
+          TerminalService=dev.zellij.Zellij.desktop
         '';
         home.shellAliases = {
           oc = "opencode";
@@ -98,13 +98,6 @@
         programs.opencode = {
           enable = true;
           mutableSettings = true;
-          settings.permissions = [
-            {
-              action = "edit";
-              resource = "*";
-              effect = "ask";
-            }
-          ];
           cli = {
             diffs.source = "turn";
             tabs.mode = "off";
@@ -129,7 +122,7 @@
 
         minima = {
           enable = true;
-          terminal.command = lib.getExe config.programs.kitty.package;
+          terminal.command = "${lib.getExe config.programs.zellij.finalPackage} terminal";
 
           theming.enable = true;
 

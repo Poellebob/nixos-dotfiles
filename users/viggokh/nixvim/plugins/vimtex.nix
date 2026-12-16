@@ -2,6 +2,8 @@
   programs.nixvim = {
     plugins.vimtex = {
       enable = true;
+      # Use the same TeX Live tools on PATH as the shell.
+      texlivePackage = null;
       settings = {
         view_method = "general";
         view_general_options = "@pdf";

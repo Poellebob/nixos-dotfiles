@@ -71,6 +71,7 @@
     btop
     fastfetch
     jq
+    texliveMedium
     inputs.agenix.packages."${pkgs.stdenv.hostPlatform.system}".default
   ];
 

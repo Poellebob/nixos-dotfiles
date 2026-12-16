@@ -304,9 +304,6 @@
     firefoxpwa-unwrapped
     qutebrowser
 
-    # Shell
-    zsh
-
     # Fonts, Themes & Icons
     nerd-fonts.jetbrains-mono
     papirus-icon-theme

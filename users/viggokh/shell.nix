@@ -1,4 +1,4 @@
-{ lib, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   home.packages = with pkgs; [
@@ -53,6 +53,7 @@
 
     zsh = {
       enable = true;
+      defaultKeymap = "emacs";
       enableCompletion = true;
       autosuggestion.enable = true;
       syntaxHighlighting.enable = true;

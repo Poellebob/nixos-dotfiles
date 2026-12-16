@@ -54,6 +54,30 @@
         options.desc = "Right window";
       }
       {
+        mode = "t";
+        key = "<C-h>";
+        action = "<cmd>wincmd h<CR>";
+        options.desc = "Left window";
+      }
+      {
+        mode = "t";
+        key = "<C-j>";
+        action = "<cmd>wincmd j<CR>";
+        options.desc = "Down window";
+      }
+      {
+        mode = "t";
+        key = "<C-k>";
+        action = "<cmd>wincmd k<CR>";
+        options.desc = "Up window";
+      }
+      {
+        mode = "t";
+        key = "<C-l>";
+        action = "<cmd>wincmd l<CR>";
+        options.desc = "Right window";
+      }
+      {
         mode = "n";
         key = "<C-Up>";
         action = "<cmd>resize +2<CR>";
