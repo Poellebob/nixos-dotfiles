@@ -9,6 +9,7 @@
 {
   imports = [
     ../../common
+    (import ../../common/homelab-wireguard.nix "10.77.0.12")
     ../../users/viggokh/work.nix
     ./hardware-configuration.nix
   ];
