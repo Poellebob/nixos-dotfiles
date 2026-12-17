@@ -342,11 +342,11 @@
         "stylix": "stylix"
       },
       "locked": {
-        "lastModified": 1796987564,
-        "narHash": "sha256-LYzQ1oImvO2g0WugEAPNxeDNs/7F7k4T8ds1ugSlJ8A=",
+        "lastModified": 1797491662,
+        "narHash": "sha256-FsZaHlmtrx0GAL4eDPHJ3fc/aBkA4I2QW0U457ihBeQ=",
         "owner": "Poellebob",
         "repo": "minima-shell",
-        "rev": "a4325f4ccea6de74c09a55ea92717ef9e946c823",
+        "rev": "640f3b37b521f4b699c84a4d6a11f1c6e1bc3b78",
         "type": "github"
       },
       "original": {
