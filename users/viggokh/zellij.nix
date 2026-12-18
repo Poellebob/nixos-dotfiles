@@ -44,6 +44,17 @@
               bind "Alt j" { MoveFocus "Down"; }
               bind "Alt k" { MoveFocus "Up"; }
               bind "Alt l" { MoveFocus "Right"; }
+
+              bind "Alt 1" { GoToTab 1; }
+              bind "Alt 2" { GoToTab 2; }
+              bind "Alt 3" { GoToTab 3; }
+              bind "Alt 4" { GoToTab 4; }
+              bind "Alt 5" { GoToTab 5; }
+              bind "Alt 6" { GoToTab 6; }
+              bind "Alt 7" { GoToTab 7; }
+              bind "Alt 8" { GoToTab 8; }
+              bind "Alt 9" { GoToTab 9; }
+              bind "Alt 0" { GoToTab 10; }
           }
 
           normal {
@@ -51,17 +62,6 @@
               bind "j" { MoveFocus "Down"; SwitchToMode "Locked"; }
               bind "k" { MoveFocus "Up"; SwitchToMode "Locked"; }
               bind "l" { MoveFocus "Right"; SwitchToMode "Locked"; }
-
-              bind "1" { GoToTab 1; SwitchToMode "Locked"; }
-              bind "2" { GoToTab 2; SwitchToMode "Locked"; }
-              bind "3" { GoToTab 3; SwitchToMode "Locked"; }
-              bind "4" { GoToTab 4; SwitchToMode "Locked"; }
-              bind "5" { GoToTab 5; SwitchToMode "Locked"; }
-              bind "6" { GoToTab 6; SwitchToMode "Locked"; }
-              bind "7" { GoToTab 7; SwitchToMode "Locked"; }
-              bind "8" { GoToTab 8; SwitchToMode "Locked"; }
-              bind "9" { GoToTab 9; SwitchToMode "Locked"; }
-              bind "0" { GoToTab 10; SwitchToMode "Locked"; }
 
               bind "n" { GoToNextTab; SwitchToMode "Locked"; }
               bind "p" { GoToPreviousTab; SwitchToMode "Locked"; }
