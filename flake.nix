@@ -45,6 +45,10 @@
       url = "github:Poellebob/minima-shell/devel/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    zjstatus = {
+      url = "github:dj95/zjstatus";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     nixos-wsl = {
       url = "github:nix-community/NixOS-WSL/main";
@@ -70,10 +74,11 @@
       ...
     }@inputs:
     let
-      unstableOverlay = final: prev: {
+      pkgsOverlay = final: prev: {
         devenv = nixpkgs-unstable.legacyPackages.${prev.stdenv.hostPlatform.system}.devenv;
         opencode = nixpkgs-unstable.legacyPackages.${prev.stdenv.hostPlatform.system}.opencode;
         vesktop = nixpkgs-unstable.legacyPackages.${prev.stdenv.hostPlatform.system}.vesktop;
+        zjstatus = inputs.zjstatus.packages.${prev.stdenv.hostPlatform.system}.default;
       };
     in
     {
@@ -86,7 +91,7 @@
           ./hosts/goonbox-3500/configuration.nix
           {
             nixpkgs.overlays = [
-              unstableOverlay
+              pkgsOverlay
               inputs.nix-cachyos-kernel.overlays.pinned
             ];
 
@@ -113,7 +118,7 @@
           agenix.nixosModules.default
           home-manager.nixosModules.home-manager
           ./hosts/framework13/configuration.nix
-          { nixpkgs.overlays = [ unstableOverlay ]; }
+          { nixpkgs.overlays = [ pkgsOverlay ]; }
         ];
         specialArgs = { inherit minima inputs; };
       };
@@ -124,7 +129,7 @@
           agenix.nixosModules.default
           home-manager.nixosModules.home-manager
           ./hosts/z4g4/configuration.nix
-          { nixpkgs.overlays = [ unstableOverlay ]; }
+          { nixpkgs.overlays = [ pkgsOverlay ]; }
         ];
         specialArgs = { inherit minima inputs; };
       };
@@ -135,7 +140,7 @@
           nixos-wsl.nixosModules.default
           home-manager.nixosModules.home-manager
           ./hosts/wsl/configuration.nix
-          { nixpkgs.overlays = [ unstableOverlay ]; }
+          { nixpkgs.overlays = [ pkgsOverlay ]; }
         ];
         specialArgs = { inherit minima inputs; };
       };
