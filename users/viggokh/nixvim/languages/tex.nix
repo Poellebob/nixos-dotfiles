@@ -1,5 +1,25 @@
 { lib, pkgs, ... }:
 
+let
+  latexindentSettings = pkgs.writeText "latexindent.yaml" ''
+    defaultIndent: "  "
+    lookForAlignDelims:
+      tabular:
+        alignDoubleBackSlash: 0
+        alignRowsWithoutMaxDelims: 0
+    modifyLineBreaks:
+      textWrapOptions:
+        columns: 120
+        removeBlockLineBreaks: 0
+        blocksFollow:
+          other: '\R'
+        # Keep lines with alignment delimiters intact for the alignment pass.
+        blocksBeginWith:
+          A-Z: 0
+          a-z: 0
+          other: '(?![^\r\n]*(?<!\\)&)\S'
+  '';
+in
 {
   programs.nixvim = {
     lsp.servers.ltex_plus = {
@@ -9,14 +29,15 @@
 
     plugins.conform-nvim.settings = {
       formatters_by_ft = {
-        tex = [ "tex-fmt" ];
-        plaintex = [ "tex-fmt" ];
+        tex = [ "latexindent" ];
+        plaintex = [ "latexindent" ];
       };
-      formatters."tex-fmt" = {
-        command = lib.getExe pkgs.tex-fmt;
+      formatters.latexindent = {
+        command = lib.getExe pkgs.texlivePackages.latexindent;
         prepend_args = [
-          "--format-tables"
-          "--nowrap"
+          "-m"
+          "-g=/dev/null"
+          "-l=${latexindentSettings}"
         ];
       };
     };

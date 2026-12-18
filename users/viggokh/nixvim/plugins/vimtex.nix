@@ -5,8 +5,9 @@
       # Use the same TeX Live tools on PATH as the shell.
       texlivePackage = null;
       settings = {
-        view_method = "general";
-        view_general_options = "@pdf";
+        view_method = "zathura_simple";
+        # The Nix wrapper hides the real binary's libsynctex link from ldd.
+        view_zathura_check_libsynctex = 0;
       };
     };
 

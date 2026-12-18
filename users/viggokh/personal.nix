@@ -26,10 +26,12 @@
   ];
 
   # Stremio's WebKit UI renders blank on native Wayland on this host.
-  services.flatpak.overrides.settings."com.stremio.Stremio".Context.sockets = [
-    "x11"
-    "!wayland"
-  ];
+  services.flatpak.overrides.settings."com.stremio.Stremio" = {
+    Context.sockets = [ "wayland" ];
+    Environment = {
+      GDK_BACKEND = "wayland";
+    };
+  };
 
   users.users.viggokh.packages = with pkgs; [
     cemu
