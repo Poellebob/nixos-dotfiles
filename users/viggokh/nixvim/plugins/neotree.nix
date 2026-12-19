@@ -4,6 +4,43 @@
 
     settings = {
       close_if_last_window = true;
+      event_handlers = [
+        {
+          event = "file_open_requested";
+          handler.__raw = ''
+            function(args)
+              if args.open_cmd ~= "edit" then
+                return
+              end
+
+              local function is_empty_buffer(buf)
+                return vim.api.nvim_buf_is_loaded(buf)
+                  and vim.api.nvim_buf_get_name(buf) == ""
+                  and vim.bo[buf].buftype == ""
+                  and not vim.bo[buf].modified
+                  and vim.api.nvim_buf_line_count(buf) == 1
+                  and vim.api.nvim_buf_get_lines(buf, 0, 1, false)[1] == ""
+              end
+
+              -- Neo-tree opens files with :buffer, which leaves an empty
+              -- startup buffer behind when it replaces it in the editor window.
+              for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+                local buf = vim.api.nvim_win_get_buf(win)
+                if is_empty_buffer(buf) then
+                  vim.schedule(function()
+                    if vim.api.nvim_win_is_valid(win)
+                      and vim.api.nvim_win_get_buf(win) ~= buf
+                      and is_empty_buffer(buf)
+                      and #vim.fn.win_findbuf(buf) == 0 then
+                      vim.api.nvim_buf_delete(buf, {})
+                    end
+                  end)
+                end
+              end
+            end
+          '';
+        }
+      ];
       default_component_configs = {
         indent = {
           with_expanders = true;
@@ -23,16 +60,11 @@
               __raw = ''
                 function(state)
                   local node = state.tree:get_node()
-                  if node.type == "directory" then
-                    if node:is_expanded() then
-                      require("neo-tree.ui.renderer").focus_node(state, node.id)
-                      vim.cmd("normal! j")
-                    else
-                      require("neo-tree.sources.filesystem.commands").open(state)
-                    end
+                  if node.type == "directory" and node:is_expanded() then
+                    require("neo-tree.ui.renderer").focus_node(state, node.id)
+                    vim.cmd("normal! j")
                   else
                     require("neo-tree.sources.filesystem.commands").open(state)
-                    vim.cmd("Neotree close")
                   end
                 end
               '';
@@ -78,6 +110,30 @@
   ];
 
   programs.nixvim.autoCmd = [
+    {
+      event = "WinLeave";
+      desc = "Close Neo-tree when focus moves to another editor window";
+      callback.__raw = ''
+        function(args)
+          if vim.bo[args.buf].filetype ~= "neo-tree" then
+            return
+          end
+
+          local win = vim.api.nvim_get_current_win()
+          local state = require("neo-tree.sources.manager").get_state_for_window(win)
+          vim.schedule(function()
+            local focused = vim.api.nvim_get_current_win()
+            if state and state.winid == win and focused ~= win
+              and vim.api.nvim_win_is_valid(win)
+              and vim.api.nvim_win_get_buf(win) == args.buf
+              -- Keep the tree open while using floating previews and dialogs.
+              and vim.api.nvim_win_get_config(focused).relative == "" then
+              require("neo-tree.ui.renderer").close(state, false)
+            end
+          end)
+        end
+      '';
+    }
     {
       event = "FileType";
       pattern = [

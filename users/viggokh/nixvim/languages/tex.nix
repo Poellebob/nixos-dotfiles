@@ -1,6 +1,12 @@
 { lib, pkgs, ... }:
 
 let
+  texFiletypes = [
+    "tex"
+    "plaintex"
+    "context"
+  ];
+
   latexindentSettings = pkgs.writeText "latexindent.yaml" ''
     defaultIndent: "  "
     lookForAlignDelims:
@@ -26,6 +32,15 @@ in
       enable = true;
       config.settings.ltex.loadLangs = [ "en-US" ];
     };
+
+    plugins.treesitter = {
+      highlight.disable = texFiletypes;
+      indent.disable = texFiletypes;
+      folding.disable = texFiletypes;
+    };
+
+    # Include VimTeX's command, label, and citation completions in Blink's menu.
+    plugins.blink-cmp.settings.sources.per_filetype.tex.__raw = "{ inherit_defaults = true, 'omni' }";
 
     plugins.conform-nvim.settings = {
       formatters_by_ft = {

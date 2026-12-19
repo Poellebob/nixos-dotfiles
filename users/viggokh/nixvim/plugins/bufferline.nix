@@ -10,6 +10,16 @@
         always_show_bufferline = true;
         diagnostics = "nvim_lsp";
 
+        custom_filter.__raw = ''
+          function(buf)
+            return vim.api.nvim_buf_get_name(buf) ~= ""
+              or vim.bo[buf].buftype ~= ""
+              or vim.bo[buf].modified
+              or vim.api.nvim_buf_line_count(buf) > 1
+              or vim.api.nvim_buf_get_lines(buf, 0, 1, false)[1] ~= ""
+          end
+        '';
+
         diagnostics_indicator = ''
           function(count, level)
             local icon = level:match("error") and " " or " "

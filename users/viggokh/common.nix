@@ -28,6 +28,32 @@
   # polkit loads Keyguard's unlock action from the system profile, not the user profile.
   environment.systemPackages = [ pkgs.keyguard ];
 
+  # KConfig reads these defaults underneath Dolphin's writable user config.
+  # Keep the menu bar hidden with immutable entries.
+  environment.etc."xdg/dolphinrc".text = ''
+    MenuBar[$i]=Disabled
+
+    [CompactMode]
+    PreviewSize=22
+
+    [DetailsMode]
+    PreviewSize=22
+    RightPadding=0
+
+    [General]
+    GlobalViewProps=false
+
+    [KFileDialog Settings]
+    Places Icons Auto-resize=false
+    Places Icons Static Size=22
+
+    [MainWindow]
+    MenuBar[$i]=Disabled
+
+    [VersionControl]
+    enabledPlugins=Git
+  '';
+
   programs.zsh.enable = true;
 
   nix.settings.trusted-users = [ "viggokh" ];
@@ -90,6 +116,14 @@
           [General]
           TerminalApplication=zellij terminal
           TerminalService=dev.zellij.Zellij.desktop
+        '';
+        # Dolphin stores its default view in an xattr on this directory.
+        # Remove the old link before Home Manager can prune the now-empty directory.
+        home.activation.preserveDolphinDefaultView = lib.hm.dag.entryBetween [ "linkGeneration" ] [ "writeBoundary" ] ''
+          dolphinViewFile=${lib.escapeShellArg "${config.xdg.dataHome}/dolphin/view_properties/global/.directory"}
+          if [[ "$(readlink -- "$dolphinViewFile")" == ${lib.escapeShellArg builtins.storeDir}/*-home-manager-files/* ]]; then
+            run rm -- "$dolphinViewFile"
+          fi
         '';
         home.shellAliases = {
           oc = "opencode";

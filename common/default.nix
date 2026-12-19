@@ -235,6 +235,10 @@
     # File Management
     gparted
     kdePackages.dolphin
+    kdePackages.dolphin-plugins
+    kdePackages.kdegraphics-thumbnailers
+    kdePackages.ffmpegthumbs
+    kdePackages.qtsvg
     kdePackages.ark
     kdePackages.kio-gdrive
     kdePackages.kio
