@@ -1,0 +1,43 @@
+diff --git a/zellij-terminal/src/input/mouse.rs b/zellij-terminal/src/input/mouse.rs
+--- a/zellij-terminal/src/input/mouse.rs
++++ b/zellij-terminal/src/input/mouse.rs
+@@ -251,10 +251,11 @@
+             }
+         }
+         let horizontal = accumulate(&mut self.horizontal, horizontal);
+-        let horizontal_wheel = if horizontal > 0 {
+-            Wheel::Right
+-        } else {
++        // Positive winit deltas reveal content to the left (or above).
++        let horizontal_wheel = if horizontal > 0 {
+             Wheel::Left
++        } else {
++            Wheel::Right
+         };
+         for _ in 0..horizontal.unsigned_abs() {
+             events.push(horizontal_wheel.event(position, modifiers));
+@@ -1234,13 +1235,17 @@
+
+     #[test]
+     fn horizontal_travel_reports_the_side_wheels() {
+-        let mut pointer = PointerState::new();
+-        let right = pointer.wheel(MouseScrollDelta::LineDelta(1.0, 0.0), geometry(), none());
+-        assert_eq!(right.len(), 1);
+-        assert!(right[0].wheel_right);
+-        let left = pointer.wheel(MouseScrollDelta::LineDelta(-1.0, 0.0), geometry(), none());
+-        assert_eq!(left.len(), 1);
+-        assert!(left[0].wheel_left);
++        for (delta, left) in [
++            (MouseScrollDelta::LineDelta(1.0, 0.0), true),
++            (MouseScrollDelta::LineDelta(-1.0, 0.0), false),
++            (MouseScrollDelta::PixelDelta(at(10.0, 0.0)), true),
++            (MouseScrollDelta::PixelDelta(at(-10.0, 0.0)), false),
++        ] {
++            let events = PointerState::new().wheel(delta, geometry(), none());
++            assert_eq!(events.len(), 1);
++            assert_eq!(events[0].wheel_left, left);
++            assert_eq!(events[0].wheel_right, !left);
++        }
+     }
+
+     #[test]

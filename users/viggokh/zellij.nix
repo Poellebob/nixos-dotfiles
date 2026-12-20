@@ -3,6 +3,11 @@
 {
   programs.zellij = {
     enable = true;
+    package = pkgs.zellij.override {
+      zellij-unwrapped = pkgs.zellij-unwrapped.overrideAttrs (old: {
+        patches = (old.patches or [ ]) ++ [ ./zellij-horizontal-scroll.patch ];
+      });
+    };
 
     settings = {
       theme = "catppuccin-mocha";
