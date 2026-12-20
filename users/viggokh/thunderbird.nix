@@ -2,13 +2,12 @@
   config,
   lib,
   pkgs,
-  inputs,
   ...
 }:
 let
-  mail = inputs.homelab.clientConfig.mail;
-  mailbox = "dev@${mail.domain}";
-  davMailbox = "${mail.dav.baseUrl}/${lib.replaceStrings [ "@" ] [ "%40" ] mailbox}";
+  mailbox = "dev@poellebob.xyz";
+  davHost = "dav.poellebob.xyz";
+  davMailbox = "https://${davHost}/${lib.replaceStrings [ "@" ] [ "%40" ] mailbox}";
 in
 {
   programs.thunderbird = {
@@ -57,7 +56,11 @@ in
       address = mailbox;
       realName = "Viggo Kirkegaard Helstrup";
       userName = mailbox;
-      inherit (mail) imap smtp;
+      # This hostname resolves to Mimer's WireGuard address.
+      imap.host = davHost;
+      imap.port = 993;
+      smtp.host = "mail.poellebob.xyz";
+      smtp.port = 465;
       thunderbird = {
         enable = true;
         settings = id: {
