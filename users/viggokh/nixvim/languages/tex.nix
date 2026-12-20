@@ -7,30 +7,42 @@ let
     "context"
   ];
 
+  indent = "  ";
+  columns = 120;
   latexindentSettings = pkgs.writeText "latexindent.yaml" ''
-    defaultIndent: "  "
+    defaultIndent: "${indent}"
     lookForAlignDelims:
-      tabular:
-        alignDoubleBackSlash: 0
-        alignRowsWithoutMaxDelims: 0
+      tabular: 0
     modifyLineBreaks:
       textWrapOptions:
-        columns: 120
+        columns: ${toString columns}
         removeBlockLineBreaks: 0
         blocksFollow:
           other: '\R'
-        # Keep lines with alignment delimiters intact for the alignment pass.
+        # Leave table delimiters in place for the table formatter.
         blocksBeginWith:
           A-Z: 0
           a-z: 0
           other: '(?![^\r\n]*(?<!\\)&)\S'
+  '';
+  latexFormatter = pkgs.writeShellScript "format-latex" ''
+    set -o pipefail
+    ${lib.getExe pkgs.texlivePackages.latexindent} -m -g=/dev/null -l=${latexindentSettings} "$@" |
+      ${lib.getExe pkgs.python3} ${./format-tabular.py} ${toString (builtins.stringLength indent)} ${toString columns}
   '';
 in
 {
   programs.nixvim = {
     lsp.servers.ltex_plus = {
       enable = true;
-      config.settings.ltex.loadLangs = [ "en-US" ];
+      config.settings.ltex = {
+        language = "auto";
+        loadLangs = [
+          "en-US"
+          "da-DK"
+        ];
+        latex.commands."\\texttt{}" = "ignore";
+      };
     };
 
     plugins.treesitter = {
@@ -48,12 +60,9 @@ in
         plaintex = [ "latexindent" ];
       };
       formatters.latexindent = {
-        command = lib.getExe pkgs.texlivePackages.latexindent;
-        prepend_args = [
-          "-m"
-          "-g=/dev/null"
-          "-l=${latexindentSettings}"
-        ];
+        command = toString latexFormatter;
+        # Format with the full table context; Conform limits edits to the selection.
+        range_args = false;
       };
     };
   };
