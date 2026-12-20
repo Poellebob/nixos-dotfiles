@@ -82,6 +82,10 @@ in
   # Home Manager targets the legacy path for both overrides and native messaging.
   mozilla.librewolfNativeMessagingHosts = lib.mkForce [ ];
 
+  # LibreWolf discovers Mozilla native hosts separately from its profile directory.
+  home.file.".mozilla/native-messaging-hosts/firefoxpwa.json".source =
+    "${pkgs.firefoxpwa-unwrapped}/lib/mozilla/native-messaging-hosts/firefoxpwa.json";
+
   xdg.configFile = {
     "${configDir}/librewolf.overrides.cfg".text = ''
       lockPref("toolkit.legacyUserProfileCustomizations.stylesheets", true);

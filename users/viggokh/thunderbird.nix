@@ -2,8 +2,14 @@
   config,
   lib,
   pkgs,
+  inputs,
   ...
 }:
+let
+  mail = inputs.homelab.clientConfig.mail;
+  mailbox = "dev@${mail.domain}";
+  davMailbox = "${mail.dav.baseUrl}/${lib.replaceStrings [ "@" ] [ "%40" ] mailbox}";
+in
 {
   programs.thunderbird = {
     enable = true;
@@ -14,6 +20,9 @@
         "spellchecker.dictionary" = "da_DK";
         "calendar.week.start" = 1;
         "calendar.timezone.useSystemTimezone" = true;
+        "mailnews.start_page.enabled" = false;
+        "mail.inappnotifications.enabled" = false;
+        "extensions.getAddons.showPane" = false;
       };
       accountsOrder = [
         "gmail"
@@ -45,17 +54,14 @@
     };
 
     poellebob = {
-      address = "dev@poellebob.xyz";
+      address = mailbox;
       realName = "Viggo Kirkegaard Helstrup";
-      userName = "dev@poellebob.xyz";
-      imap.host = "mail.poellebob.xyz";
-      imap.port = 993;
-      smtp.host = "mail.poellebob.xyz";
-      smtp.port = 465;
+      userName = mailbox;
+      inherit (mail) imap smtp;
       thunderbird = {
         enable = true;
         settings = id: {
-          "mail.server.server_${id}.name" = "dev@poellebob.xyz";
+          "mail.server.server_${id}.name" = mailbox;
         };
         perIdentitySettings = id: {
           "mail.identity.id_${id}.reply_on_top" = 1;
@@ -87,8 +93,8 @@
     Calender = {
       remote = {
         type = "caldav";
-        url = "https://dav.poellebob.xyz/dev%40poellebob.xyz/34868555-7691-390a-095a-7ee29e73b6c8/";
-        userName = "dev@poellebob.xyz";
+        url = "${davMailbox}/34868555-7691-390a-095a-7ee29e73b6c8/";
+        userName = mailbox;
       };
       thunderbird = {
         enable = true;
@@ -126,8 +132,8 @@
   accounts.contact.accounts."Address Book" = {
     remote = {
       type = "carddav";
-      url = "https://dav.poellebob.xyz/dev%40poellebob.xyz/f4d6b6a1-4bf7-aac7-7eaa-0e9bd81f5c3e/";
-      userName = "dev@poellebob.xyz";
+      url = "${davMailbox}/f4d6b6a1-4bf7-aac7-7eaa-0e9bd81f5c3e/";
+      userName = mailbox;
     };
     thunderbird.enable = true;
   };
