@@ -12,6 +12,17 @@ in
 {
   programs.thunderbird = {
     enable = true;
+    settings = {
+      # Disable promotional start page
+      "mailnews.start_page.enabled" = false;
+
+      # Disable donation requests and promotional notifications
+      "mail.inappnotifications.enabled" = false;
+      "mail.inappnotifications.url" = "";
+
+      # Disable commercial email provider offers
+      "mail.provider.enabled" = false;
+    };
     profiles.default = {
       isDefault = true;
       settings = {
