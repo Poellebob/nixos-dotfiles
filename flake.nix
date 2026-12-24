@@ -45,10 +45,6 @@
       url = "github:Poellebob/minima-shell/devel/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    zjstatus = {
-      url = "github:dj95/zjstatus";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
 
     nixos-wsl = {
       url = "github:nix-community/NixOS-WSL/main";
@@ -78,7 +74,6 @@
         devenv = nixpkgs-unstable.legacyPackages.${prev.stdenv.hostPlatform.system}.devenv;
         opencode = nixpkgs-unstable.legacyPackages.${prev.stdenv.hostPlatform.system}.opencode;
         vesktop = nixpkgs-unstable.legacyPackages.${prev.stdenv.hostPlatform.system}.vesktop;
-        zjstatus = inputs.zjstatus.packages.${prev.stdenv.hostPlatform.system}.default;
       };
     in
     {
