@@ -1,38 +1,45 @@
-{ pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
+let
+  kittySessions = lib.escapeShellArg "${config.xdg.dataHome}/kitty/sessions";
+in
 {
   fonts.fontconfig.enable = true;
   home.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
 
-  programs.zellij.settings.terminal = {
-    font = "JetBrainsMono Nerd Font";
-    font_size = 13;
-    opacity = 1.0;
-    startup_mode = "windowed";
-    copy_keys = [ "Ctrl Shift c" ];
-    paste_keys = [ "Ctrl Shift v" ];
+  programs.kitty = {
+    enable = true;
+    package = pkgs.kitty;
+    shellIntegration.enableZshIntegration = true;
 
-    # Match Catppuccin Mocha's Normal, Cursor, and :terminal colors in Neovim.
-    theme = {
-      background = "#1e1e2e";
-      foreground = "#cdd6f4";
-      cursor = "#f5e0dc";
-      black = "#6c7086";
-      red = "#f38ba8";
-      green = "#a6e3a1";
-      yellow = "#f9e2af";
-      blue = "#89b4fa";
-      magenta = "#f5c2e7";
-      cyan = "#89dceb";
-      white = "#cdd6f4";
-      bright_black = "#7f849c";
-      bright_red = "#f38ba8";
-      bright_green = "#a6e3a1";
-      bright_yellow = "#f9e2af";
-      bright_blue = "#89b4fa";
-      bright_magenta = "#f5c2e7";
-      bright_cyan = "#89dceb";
-      bright_white = "#cdd6f4";
+    settings = {
+      clear_all_shortcuts = true;
+      background_opacity = toString 0.8;
+      enabled_layouts = "splits";
+      font_family = "JetBrainsMono Nerd Font";
+      font_size = toString 13.0;
+      remember_window_size = false;
+    };
+    keybindings = {
+      "ctrl+shift+c" = "copy_to_clipboard";
+      "ctrl+shift+v" = "paste_from_clipboard";
+
+      "ctrl+shift+s" = "save_as_session --save-only --base-dir ${kittySessions}";
+      "ctrl+shift+o" = "goto_session ${kittySessions}";
+      "ctrl+shift+t" = "new_tab_with_cwd";
+      "ctrl+shift+enter" = "launch --cwd=current --location=vsplit";
+      "ctrl+shift+minus" = "launch --cwd=current --location=hsplit";
+      "ctrl+shift+left" = "previous_tab";
+      "ctrl+shift+right" = "next_tab";
+      "ctrl+shift+w" = "close_window";
+
+      "ctrl+shift+z" = "scroll_to_prompt -1";
+      "ctrl+shift+x" = "scroll_to_prompt 1";
     };
   };
 }

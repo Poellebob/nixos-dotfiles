@@ -107,15 +107,14 @@
           ./terminal.nix
           ./librewolf.nix
           ./thunderbird.nix
-          ./zellij.nix
           ./mime.nix
         ];
 
         programs.zsh.shellAliases.lock = "qs -c ${lib.escapeShellArg config.minima.quickshellConfigName} ipc call minimaLock open";
         xdg.configFile.kdeglobals.text = lib.mkAfter ''
           [General]
-          TerminalApplication=zellij terminal
-          TerminalService=dev.zellij.Zellij.desktop
+          TerminalApplication=kitty
+          TerminalService=kitty.desktop
         '';
         # Dolphin stores its default view in an xattr on this directory.
         # Remove the old link before Home Manager can prune the now-empty directory.
@@ -156,7 +155,7 @@
 
         minima = {
           enable = true;
-          terminal.command = "${lib.getExe config.programs.zellij.finalPackage} terminal";
+          terminal.command = lib.getExe config.programs.kitty.package;
 
           theming.enable = true;
 
